@@ -104,12 +104,28 @@
   function ensureVideoPlaying() {
     if (!heroVideo || prefersReducedMotion) return;
     heroVideo.muted = true;
+    heroVideo.defaultMuted = true;
+    heroVideo.playsInline = true;
+    heroVideo.setAttribute('muted', '');
+    heroVideo.setAttribute('playsinline', '');
+    heroVideo.setAttribute('webkit-playsinline', '');
+
+    if (!heroVideo.paused) return;
+
     const playPromise = heroVideo.play();
     if (playPromise && typeof playPromise.catch === 'function') {
       playPromise.catch(function () {
-        // Caso o navegador bloqueie autoplay por economia de energia, mantém fallback silencioso
+        // Caso o navegador móvel exija interação prévia, tenta novamente no primeiro toque
       });
     }
+  }
+
+  if (heroVideo && !prefersReducedMotion) {
+    heroVideo.addEventListener('loadeddata', ensureVideoPlaying);
+    heroVideo.addEventListener('canplay', ensureVideoPlaying);
+    window.addEventListener('pageshow', ensureVideoPlaying);
+    window.addEventListener('touchstart', ensureVideoPlaying, { once: true, passive: true });
+    window.addEventListener('pointerdown', ensureVideoPlaying, { once: true, passive: true });
   }
 
   function preloadPhoto() {

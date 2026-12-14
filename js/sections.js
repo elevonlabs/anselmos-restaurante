@@ -189,15 +189,53 @@
     window.open(buildWhatsappUrl(message), '_blank', 'noopener,noreferrer');
   });
 
-  // Respeita prefers-reduced-motion no vídeo da seção #ambiente
+  // Garante reprodução automática e respeito a prefers-reduced-motion no vídeo da seção #ambiente
   const ambienteVideo = document.getElementById('ambiente-video');
-  if (
-    ambienteVideo &&
-    window.matchMedia &&
-    window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  ) {
-    ambienteVideo.removeAttribute('autoplay');
-    ambienteVideo.pause();
+  const reducedMotion =
+    window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (ambienteVideo) {
+    if (reducedMotion) {
+      ambienteVideo.removeAttribute('autoplay');
+      ambienteVideo.pause();
+    } else {
+      const ensureAmbientePlaying = function () {
+        ambienteVideo.muted = true;
+        ambienteVideo.defaultMuted = true;
+        ambienteVideo.playsInline = true;
+        ambienteVideo.setAttribute('muted', '');
+        ambienteVideo.setAttribute('playsinline', '');
+        ambienteVideo.setAttribute('webkit-playsinline', '');
+
+        if (!ambienteVideo.paused) return;
+
+        const playPromise = ambienteVideo.play();
+        if (playPromise && typeof playPromise.catch === 'function') {
+          playPromise.catch(function () {});
+        }
+      };
+
+      ensureAmbientePlaying();
+      ambienteVideo.addEventListener('loadeddata', ensureAmbientePlaying);
+      ambienteVideo.addEventListener('canplay', ensureAmbientePlaying);
+      window.addEventListener('pageshow', ensureAmbientePlaying);
+      window.addEventListener('touchstart', ensureAmbientePlaying, { once: true, passive: true });
+      window.addEventListener('pointerdown', ensureAmbientePlaying, { once: true, passive: true });
+
+      if ('IntersectionObserver' in window) {
+        const ambienteObserver = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                ensureAmbientePlaying();
+              }
+            });
+          },
+          { threshold: 0.15 }
+        );
+        ambienteObserver.observe(ambienteVideo);
+      }
+    }
   }
 })();
 
