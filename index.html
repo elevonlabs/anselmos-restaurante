@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="Anselmo's — Uma experiência gastronômica especial em frente ao mar da Praia do Atalaia, em Salinópolis, Pará." />
+  <meta name="theme-color" content="#061b2c" />
+  <title>Anselmo's — Praia do Atalaia, Salinópolis</title>
+
+  <!-- Tipografia editorial: Cormorant Garamond (serifada) + DM Sans (apoio minimalista) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Pré-carregamento da fotografia da Hero para transição sem piscadas -->
+  <link rel="preload" as="image" href="./FOTO-ANSELMOS.png" />
+
+  <link rel="stylesheet" href="./css/styles.css" />
+  <link rel="stylesheet" href="./css/sections.css" />
+
+  <!-- Evita flash da tela de introdução quando já exibida na sessão atual -->
+  <script>
+    (function () {
+      try {
+        var seen = sessionStorage.getItem('anselmos_intro_seen') === '1';
+        var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (seen || reduced) {
+          document.documentElement.classList.add('intro-skipped');
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body id="inicio">
+  <!-- Link de salto para acessibilidade via teclado -->
+  <a class="skip-link" href="#o-anselmos">Ir para o conteúdo principal</a>
+
+  <!-- Navegação institucional minimalista -->
+  <header class="site-header" id="site-header">
+    <div class="site-header__inner">
+      <a class="site-header__brand" href="#inicio" aria-label="Anselmo's — Voltar ao início">
+        Anselmo's
+      </a>
+
+      <nav class="site-nav" aria-label="Navegação principal">
+        <ul class="site-nav__list">
+          <li><a class="site-nav__link" href="#inicio">Início</a></li>
+          <li><a class="site-nav__link" href="#o-anselmos">O Anselmo's</a></li>
+          <li><a class="site-nav__link" href="#cardapio">Nosso cardápio</a></li>
+          <li><a class="site-nav__link" href="#ambiente">Nosso ambiente</a></li>
+          <li><a class="site-nav__link" href="#localizacao">Localização</a></li>
+        </ul>
+      </nav>
+
+      <button
+        type="button"
+        class="site-header__toggle"
+        id="nav-toggle"
+        aria-label="Abrir menu de navegação"
+        aria-expanded="false"
+        aria-controls="mobile-nav"
+      >
+        <span class="site-header__toggle-line" aria-hidden="true"></span>
+        <span class="site-header__toggle-line" aria-hidden="true"></span>
+      </button>
+    </div>
+
+    <!-- Menu móvel -->
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Navegação móvel" hidden>
+      <ul class="mobile-nav__list">
+        <li><a class="mobile-nav__link" href="#inicio">Início</a></li>
+        <li><a class="mobile-nav__link" href="#o-anselmos">O Anselmo's</a></li>
+        <li><a class="mobile-nav__link" href="#cardapio">Nosso cardápio</a></li>
+        <li><a class="mobile-nav__link" href="#ambiente">Nosso ambiente</a></li>
+        <li><a class="mobile-nav__link" href="#localizacao">Localização</a></li>
+      </ul>
+    </nav>
+  </header>
+  <!-- =========================================================
+       1. INTRODUÇÃO — SEJA BEM-VINDO(A)
+       Exibida uma vez por sessão, ~3s, com transição orgânica de onda
+       ========================================================= -->
+  <div
+    id="intro-overlay"
+    class="intro"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Boas-vindas ao restaurante Anselmo's"
+  >
+    <!-- Camada de fundo oceânico com movimento suave de ondas -->
+    <div class="intro__ocean" aria-hidden="true">
+      <div class="intro__wave-layer intro__wave-layer--back">
+        <svg viewBox="0 0 1440 220" preserveAspectRatio="none" focusable="false">
+          <path d="M0,110 C240,175 480,45 720,110 C960,175 1200,45 1440,110 L1440,220 L0,220 Z" />
+        </svg>
+        <svg viewBox="0 0 1440 220" preserveAspectRatio="none" focusable="false">
+          <path d="M0,110 C240,175 480,45 720,110 C960,175 1200,45 1440,110 L1440,220 L0,220 Z" />
+        </svg>
+      </div>
+
+      <div class="intro__wave-layer intro__wave-layer--mid">
+        <svg viewBox="0 0 1440 220" preserveAspectRatio="none" focusable="false">
+          <path d="M0,125 C300,55 600,190 900,120 C1140,65 1300,155 1440,125 L1440,220 L0,220 Z" />
+        </svg>
+        <svg viewBox="0 0 1440 220" preserveAspectRatio="none" focusable="false">
+          <path d="M0,125 C300,55 600,190 900,120 C1140,65 1300,155 1440,125 L1440,220 L0,220 Z" />
+        </svg>
+      </div>
+
+      <div class="intro__wave-layer intro__wave-layer--front">
+        <svg viewBox="0 0 1440 220" preserveAspectRatio="none" focusable="false">
+          <path d="M0,140 C260,195 540,70 840,135 C1080,185 1280,95 1440,140 L1440,220 L0,220 Z" />
+        </svg>
+        <svg viewBox="0 0 1440 220" preserveAspectRatio="none" focusable="false">
+          <path d="M0,140 C260,195 540,70 840,135 C1080,185 1280,95 1440,140 L1440,220 L0,220 Z" />
+        </svg>
+      </div>
+    </div>
+
+    <!-- Mensagem central -->
+    <div class="intro__content">
+      <p class="intro__message">SEJA BEM-VINDO(A)</p>
+    </div>
+
+    <!-- Crista orgânica da onda que revela a Hero na saída -->
+    <svg
+      class="intro__reveal-crest"
+      viewBox="0 0 1440 160"
+      preserveAspectRatio="none"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path d="M0,0 L1440,0 L1440,48 C1220,142 980,12 720,84 C460,156 220,28 0,92 Z" />
+    </svg>
+  </div>
+
+  <!-- =========================================================
+       2. HERO — ANSELMO'S
+       Fullscreen cinematográfica (100svh) com alternância suave
+       entre o vídeo aéreo (8s) e a fotografia (5s)
+       ========================================================= -->
+  <main>
+    <section class="hero" aria-label="Anselmo's Restaurante">
+      <!-- Background dinâmico: exclusivamente as duas mídias fornecidas -->
+      <div class="hero__media" aria-hidden="true">
+        <!-- Mídia 01: Vídeo aéreo da Praia do Atalaia -->
+        <div id="hero-slide-video" class="hero__layer hero__layer--video is-active">
+          <video
+            id="hero-video"
+            class="hero__asset hero__asset--video"
+            autoplay
+            muted
+            loop
+            playsinline
+            preload="auto"
+          >
+            <source src="./VIDEO-ANSELMOS.mp4" type="video/mp4" />
+          </video>
+        </div>
+
+        <!-- Mídia 02: Fotografia EU ❤️ SALINAS -->
+        <div id="hero-slide-photo" class="hero__layer hero__layer--photo">
+          <img
+            id="hero-photo"
+            class="hero__asset hero__asset--photo"
+            src="./FOTO-ANSELMOS.png"
+            alt="Letreiro Eu Amo Salinas cercado por coqueiros sob céu azul em Salinópolis"
+            loading="eager"
+            decoding="async"
+          />
+        </div>
+
+        <!-- Camada escura sutil para legibilidade preservando cores naturais -->
+        <div class="hero__scrim"></div>
+      </div>
+
+      <!-- Conteúdo minimalista da Hero -->
+      <div class="hero__inner">
+        <div class="hero__content">
+          <h1 class="hero__title">Anselmo's</h1>
+          <p class="hero__subtitle">
+            Uma experiência gastronômica especial em frente ao mar da Praia do Atalaia.
+          </p>
+
+          <div class="hero__actions">
+            <a
+              id="cta-cardapio"
+              href="#cardapio"
+              class="btn btn--primary"
+              data-cta="cardapio"
+            >
+              Conheça nosso cardápio
+            </a>
+            <a
+              id="cta-como-chegar"
+              href="#como-chegar"
+              class="btn btn--secondary"
+              data-cta="como-chegar"
+            >
+              Como chegar
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         3. APRESENTAÇÃO DO RESTAURANTE
+         ========================================================= -->
+    <section id="o-anselmos" class="section section--about" aria-labelledby="about-heading">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-grid__lead">
+            <h2 id="about-heading" class="section-heading">
+              Mais que uma refeição, uma experiência à beira-mar.
+            </h2>
+          </div>
+
+          <div class="about-grid__body">
+            <p class="about-grid__copy">
+              No Anselmo's, a gastronomia encontra o cenário especial da Praia do Atalaia. Um lugar
+              para reunir pessoas, apreciar bons pratos e aproveitar momentos especiais em frente ao
+              mar.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         4. PRATOS EM DESTAQUE
+         ========================================================= -->
+    <section id="cardapio" class="section section--dishes" aria-labelledby="dishes-heading">
+      <div class="container">
+        <div class="dishes-layout">
+          <div class="dishes-layout__intro">
+            <h2 id="dishes-heading" class="section-heading section-heading--light">
+              Sabores que fazem a experiência.
+            </h2>
+            <p class="dishes-layout__copy">
+              Conheça alguns dos pratos que fazem parte da identidade gastronômica do Anselmo's.
+            </p>
+            <div class="dishes-layout__actions">
+              <a
+                id="cta-cardapio-whatsapp"
+                href="https://wa.me/5591984774224?text=Ol%C3%A1!%20Gostaria%20de%20conhecer%20o%20card%C3%A1pio%20do%20Anselmo%27s%20Restaurante."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="section-cta section-cta--light"
+              >
+                Consultar cardápio pelo WhatsApp
+              </a>
+            </div>
+          </div>
+
+          <ul class="dishes-list" aria-label="Pratos em destaque do Anselmo's">
+            <li class="dishes-list__item">
+              <span class="dishes-list__name">Chapa Mista Especial</span>
+            </li>
+            <li class="dishes-list__item">
+              <span class="dishes-list__name">Peixe Assado</span>
+            </li>
+            <li class="dishes-list__item">
+              <span class="dishes-list__name">Calderada Rainha do Mar</span>
+            </li>
+            <li class="dishes-list__item">
+              <span class="dishes-list__name">Lagosta Gratinada ao molho Branco</span>
+            </li>
+            <li class="dishes-list__item">
+              <span class="dishes-list__name">Pescada Atalaia</span>
+            </li>
+            <li class="dishes-list__item">
+              <span class="dishes-list__name">Filhote Paraense</span>
+            </li>
+            <li class="dishes-list__item">
+              <span class="dishes-list__name">Filé de Carne à Destacado</span>
+            </li>
+            <li class="dishes-list__item">
+              <span class="dishes-list__name">Camarão super Anselmos</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         5. AMBIENTE E RELAÇÃO COM A PRAIA
+         ========================================================= -->
+    <section id="ambiente" class="section section--setting" aria-labelledby="setting-heading">
+      <div class="container">
+        <div class="setting-layout">
+          <figure class="setting-layout__figure">
+            <video
+              id="ambiente-video"
+              class="setting-layout__image"
+              autoplay
+              muted
+              loop
+              playsinline
+              preload="metadata"
+              aria-label="Vídeo do ambiente do Anselmo's Restaurante em frente à Praia do Atalaia"
+            >
+              <source src="./VIDEO-AMBIENTE.mp4" type="video/mp4" />
+            </video>
+          </figure>
+
+          <div class="setting-layout__content">
+            <h2 id="setting-heading" class="section-heading">
+              O mar como cenário.
+            </h2>
+            <p class="setting-layout__copy">
+              Uma localização especial para aproveitar a gastronomia e a beleza da Praia do Atalaia.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         6. EXPERIÊNCIA
+         ========================================================= -->
+    <section id="experiencia" class="section section--experience" aria-labelledby="experience-heading">
+      <div class="container">
+        <div class="experience-statement">
+          <h2 id="experience-heading" class="section-heading">
+            Gastronomia, convivência e o ritmo do mar.
+          </h2>
+          <p class="experience-statement__copy">
+            No Anselmo's, cada encontro à mesa acompanha a atmosfera da Praia do Atalaia — um convite
+            para desacelerar, compartilhar bons momentos e aproveitar uma refeição em frente ao mar.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         7. LOCALIZAÇÃO
+         ========================================================= -->
+    <section id="localizacao" class="section section--location" aria-labelledby="location-heading">
+      <span id="como-chegar" class="anchor-target" aria-hidden="true"></span>
+      <div class="container">
+        <div class="location-layout">
+          <div class="location-layout__intro">
+            <h2 id="location-heading" class="section-heading">
+              Onde estamos
+            </h2>
+            <div class="location-layout__actions">
+              <a
+                id="cta-localizacao-whatsapp"
+                href="https://wa.me/5591984774224?text=Ol%C3%A1!%20Gostaria%20de%20receber%20a%20localiza%C3%A7%C3%A3o%20do%20Anselmo%27s%20Restaurante%20na%20Praia%20do%20Atalaia."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="section-cta section-cta--dark"
+              >
+                Receber localização no WhatsApp
+              </a>
+            </div>
+          </div>
+
+          <dl class="location-details">
+            <div class="location-details__row">
+              <dt class="location-details__term">Endereço</dt>
+              <dd class="location-details__value">Rua Verdes Mares, 102</dd>
+            </div>
+            <div class="location-details__row">
+              <dt class="location-details__term">Localização</dt>
+              <dd class="location-details__value">Em frente à Praia do Atalaia</dd>
+            </div>
+            <div class="location-details__row">
+              <dt class="location-details__term">Cidade</dt>
+              <dd class="location-details__value">Salinópolis, Pará</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         8. CHAMADA FINAL
+         ========================================================= -->
+    <section class="section section--closing" aria-labelledby="closing-heading">
+      <div class="container">
+        <div class="closing-content">
+          <h2 id="closing-heading" class="section-heading section-heading--light section-heading--closing">
+            Seu próximo momento especial começa aqui.
+          </h2>
+          <div class="closing-content__actions">
+            <a
+              id="cta-visitar"
+              href="https://wa.me/5591984774224?text=Ol%C3%A1!%20Gostaria%20de%20visitar%20o%20Anselmo%27s%20Restaurante%20na%20Praia%20do%20Atalaia."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="closing-btn"
+              data-cta="visitar"
+            >
+              Venha nos visitar
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <div class="site-footer__info">
+        <p class="site-footer__brand">Anselmo's Restaurante</p>
+        <p class="site-footer__place">Rua Verdes Mares, 102 · Em frente à Praia do Atalaia · Salinópolis, Pará</p>
+      </div>
+      <div class="site-footer__links">
+        <a
+          class="site-footer__social"
+          href="https://www.instagram.com/rest.anselmos/"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Instagram do Anselmo's Restaurante: @rest.anselmos"
+        >
+          <svg
+            class="site-footer__social-icon"
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <rect x="2.5" y="2.5" width="19" height="19" rx="5" />
+            <circle cx="12" cy="12" r="4.5" />
+            <circle cx="17.5" cy="6.5" r="0.9" fill="currentColor" stroke="none" />
+          </svg>
+          <span>@rest.anselmos</span>
+        </a>
+        <a class="site-footer__top" href="#inicio">Voltar ao início</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./js/main.js" defer></script>
+  <script src="./js/sections.js" defer></script>
+</body>
+</html>
+

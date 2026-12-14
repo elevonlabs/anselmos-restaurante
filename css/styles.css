@@ -1,0 +1,522 @@
+/* ==========================================================================
+   ANSELMO'S RESTAURANTE — PRAIA DO ATALAIA, SALINÓPOLIS (PA)
+   Identidade editorial litorânea: azul oceano profundo, areia natural e branco.
+   Abordagem mobile-first.
+   ========================================================================== */
+
+:root {
+  /* Paleta inspirada no mar e na areia da Praia do Atalaia */
+  --color-ocean-abyss: #051523;
+  --color-ocean-deep: #072035;
+  --color-ocean-mid: #0d324d;
+  --color-ocean-mist: #164b6e;
+  --color-sand-warm: #ede5d8;
+  --color-sand-soft: #f6f2eb;
+  --color-white: #ffffff;
+  --color-ink-dark: #071c2c;
+
+  /* Tipografia */
+  --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Transições */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-wave: cubic-bezier(0.65, 0, 0.35, 1);
+  --crossfade-duration: 1.5s;
+}
+
+/* Reset minimalista */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  background-color: var(--color-ocean-abyss);
+  color: var(--color-white);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-ocean-abyss);
+  color: var(--color-white);
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow-x: hidden;
+}
+
+/* ==========================================================================
+   1. INTRODUÇÃO — SEJA BEM-VINDO(A)
+   ========================================================================== */
+
+.intro-skipped .intro {
+  display: none;
+}
+
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(ellipse 85% 65% at 50% 38%, var(--color-ocean-mid) 0%, var(--color-ocean-deep) 52%, var(--color-ocean-abyss) 100%);
+  transform: translate3d(0, 0, 0);
+  will-change: transform, opacity;
+  overflow: visible;
+}
+
+/* Camadas de ondas suaves no fundo oceânico */
+.intro__ocean {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.intro__wave-layer {
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 200%;
+  display: flex;
+  will-change: transform;
+}
+
+.intro__wave-layer svg {
+  width: 50%;
+  height: 100%;
+  display: block;
+  flex-shrink: 0;
+}
+
+.intro__wave-layer--back {
+  height: clamp(130px, 24vh, 230px);
+  opacity: 0.22;
+  animation: oceanDrift 11s linear infinite;
+}
+
+.intro__wave-layer--back path {
+  fill: #27688f;
+}
+
+.intro__wave-layer--mid {
+  height: clamp(105px, 19vh, 185px);
+  opacity: 0.28;
+  animation: oceanDriftReverse 8.5s linear infinite;
+}
+
+.intro__wave-layer--mid path {
+  fill: #174d70;
+}
+
+.intro__wave-layer--front {
+  height: clamp(80px, 15vh, 145px);
+  opacity: 0.42;
+  animation: oceanDrift 6.5s linear infinite;
+}
+
+.intro__wave-layer--front path {
+  fill: #0b2d47;
+}
+
+/* Mensagem central */
+.intro__content {
+  position: relative;
+  z-index: 2;
+  padding: 0 1.5rem;
+  text-align: center;
+}
+
+.intro__message {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(1.55rem, 4.6vw, 3.35rem);
+  letter-spacing: 0.28em;
+  text-indent: 0.28em;
+  line-height: 1.3;
+  color: var(--color-sand-soft);
+  opacity: 0;
+  transform: translateY(14px);
+  animation: introMessageIn 1.35s var(--ease-editorial) 0.18s forwards;
+}
+
+/* Crista orgânica abaixo do painel da introdução para revelar a Hero como uma onda */
+.intro__reveal-crest {
+  position: absolute;
+  left: -4%;
+  top: calc(100% - 2px);
+  width: 108%;
+  height: clamp(85px, 14vh, 165px);
+  pointer-events: none;
+  display: block;
+}
+
+.intro__reveal-crest path {
+  fill: var(--color-ocean-abyss);
+}
+
+/* Estado de saída: onda recua suavemente para cima revelando a Hero */
+.intro.is-exiting {
+  pointer-events: none;
+  transition: transform 1.15s var(--ease-wave), opacity 0.55s ease 0.65s;
+  transform: translate3d(0, calc(-100% - 170px), 0);
+}
+
+.intro.is-exiting .intro__message {
+  transition: opacity 0.48s ease, transform 0.58s var(--ease-editorial);
+  opacity: 0;
+  transform: translateY(-10px);
+}
+
+.intro.is-done {
+  display: none;
+}
+
+@keyframes introMessageIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes introSkipIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes oceanDrift {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes oceanDriftReverse {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* ==========================================================================
+   2. HERO — ANSELMO'S
+   ========================================================================== */
+
+.hero {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  min-height: 540px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-ocean-abyss);
+  isolation: isolate;
+}
+
+/* Camada de mídias em tela cheia */
+.hero__media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  background-color: var(--color-ocean-abyss);
+}
+
+.hero__layer {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity var(--crossfade-duration) ease-in-out;
+  will-change: opacity;
+  pointer-events: none;
+}
+
+.hero__layer--video {
+  z-index: 1;
+}
+
+.hero__layer--photo {
+  z-index: 2;
+}
+
+.hero__layer.is-active {
+  opacity: 1;
+}
+
+.hero__asset {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center center;
+}
+
+/* Enquadramento cuidadoso da fotografia EU ❤️ SALINAS para mobile e desktop */
+.hero__asset--photo {
+  object-position: 50% 48%;
+}
+
+/* Camada escura sutil para legibilidade sem apagar as cores naturais */
+.hero__scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse 78% 58% at 50% 52%,
+      rgba(5, 21, 35, 0.42) 0%,
+      rgba(5, 21, 35, 0.22) 62%,
+      rgba(5, 21, 35, 0.36) 100%
+    ),
+    linear-gradient(
+      to bottom,
+      rgba(5, 21, 35, 0.26) 0%,
+      rgba(5, 21, 35, 0.16) 40%,
+      rgba(5, 21, 35, 0.46) 100%
+    );
+}
+
+/* ==========================================================================
+   3. CONTEÚDO MINIMALISTA DA HERO
+   ========================================================================== */
+
+.hero__inner {
+  position: relative;
+  z-index: 4;
+  width: 100%;
+  max-width: 960px;
+  padding:
+    max(2rem, env(safe-area-inset-top))
+    clamp(1.25rem, 5vw, 3rem)
+    max(2rem, env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.hero__content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 1s var(--ease-editorial), transform 1s var(--ease-editorial);
+}
+
+.hero-ready .hero__content,
+.intro-skipped .hero__content {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.hero__title {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: clamp(3.35rem, 11.5vw, 7.25rem);
+  line-height: 0.98;
+  letter-spacing: 0.03em;
+  color: var(--color-white);
+  text-shadow: 0 4px 28px rgba(4, 18, 30, 0.32);
+  margin-bottom: clamp(1rem, 2.5vw, 1.45rem);
+}
+
+.hero__subtitle {
+  font-family: var(--font-sans);
+  font-weight: 300;
+  font-size: clamp(1rem, 2.2vw, 1.25rem);
+  line-height: 1.65;
+  letter-spacing: 0.015em;
+  color: rgba(255, 255, 255, 0.94);
+  max-width: 34ch;
+  text-shadow: 0 2px 18px rgba(4, 18, 30, 0.36);
+  margin-bottom: clamp(2rem, 4.5vw, 2.75rem);
+}
+
+/* CTAs */
+.hero__actions {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+  gap: 0.85rem;
+  width: 100%;
+  max-width: 280px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 50px;
+  padding: 0.9rem 1.9rem;
+  border-radius: 2px;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 0.35s var(--ease-editorial),
+    color 0.35s var(--ease-editorial),
+    border-color 0.35s var(--ease-editorial),
+    transform 0.35s var(--ease-editorial),
+    box-shadow 0.35s var(--ease-editorial);
+}
+
+/* CTA principal — areia clara refinada com ótimo contraste */
+.btn--primary {
+  background-color: var(--color-sand-soft);
+  color: var(--color-ink-dark);
+  border: 1px solid var(--color-sand-soft);
+  box-shadow: 0 8px 24px rgba(5, 21, 35, 0.22);
+}
+
+.btn--primary:hover,
+.btn--primary:focus-visible {
+  background-color: var(--color-white);
+  border-color: var(--color-white);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(5, 21, 35, 0.28);
+  outline: none;
+}
+
+/* CTA secundário — contorno elegante translúcido */
+.btn--secondary {
+  background-color: rgba(6, 25, 42, 0.28);
+  color: var(--color-white);
+  border: 1px solid rgba(246, 242, 235, 0.68);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.btn--secondary:hover,
+.btn--secondary:focus-visible {
+  background-color: rgba(246, 242, 235, 0.16);
+  border-color: var(--color-white);
+  transform: translateY(-2px);
+  outline: none;
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+/* ==========================================================================
+   4. RESPONSIVIDADE (TABLET & DESKTOP)
+   ========================================================================== */
+
+@media (min-width: 600px) {
+  .hero__subtitle {
+    max-width: 44ch;
+  }
+
+  .hero__actions {
+    flex-direction: row;
+    align-items: center;
+    width: auto;
+    max-width: none;
+    gap: 1.05rem;
+  }
+
+  .btn {
+    min-width: 215px;
+    padding: 0.95rem 2.15rem;
+  }
+
+  .intro__skip {
+    right: 2rem;
+    bottom: 2rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero__asset--photo {
+    object-position: 50% 46%;
+  }
+
+  .hero__subtitle {
+    font-size: 1.25rem;
+    max-width: 46ch;
+  }
+}
+
+/* Ajuste para telas muito baixas em modo paisagem no mobile */
+@media (max-height: 500px) and (orientation: landscape) {
+  .hero {
+    min-height: 420px;
+  }
+
+  .hero__title {
+    font-size: clamp(2.6rem, 8vw, 4rem);
+    margin-bottom: 0.65rem;
+  }
+
+  .hero__subtitle {
+    font-size: 0.95rem;
+    margin-bottom: 1.35rem;
+  }
+}
+
+/* ==========================================================================
+   5. ACESSIBILIDADE — PREFERS-REDUCED-MOTION
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .intro {
+    display: none !important;
+  }
+
+  .intro__wave-layer,
+  .intro__message,
+  .intro__skip {
+    animation: none !important;
+  }
+
+  .hero__content {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .hero__layer {
+    transition: opacity 0.4s ease !important;
+  }
+
+  .btn {
+    transition: background-color 0.2s ease, border-color 0.2s ease !important;
+  }
+
+  .btn:hover,
+  .btn:focus-visible {
+    transform: none !important;
+  }
+}
+

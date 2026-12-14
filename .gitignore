@@ -1,0 +1,19 @@
+# Pastas de ferramentas e agentes locais
+.agent/
+.agents/
+.claude/
+.codex/
+.cursor/
+.gemini/
+.opencode/
+
+# Diretórios temporários do Impeccable
+.impeccable/questions/
+.impeccable/mocks/
+.impeccable/review/
+.impeccable/config.local.json
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
+desktop.ini
